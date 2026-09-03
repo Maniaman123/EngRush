@@ -5,7 +5,7 @@
 - **Project Name:** EngRush
 - **Document Version:** 1.0.0
 - **Creation Date:** 2026-08-27
-- **Author:** Reyhan Septianto Ramadhan (Lead Frontend Developer & Product Designer)
+- **Author:** Reyhan Septianto Ramadhan
 - **Organization:** SMKN 1 Ciomas – English Club (EC) Digital Learning Initiative
 - **Document Status:** Ready for Implementation
 
