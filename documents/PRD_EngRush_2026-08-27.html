@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRD - EngRush (2026-08-27)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card-bg: #131b2e;
+      --card-border: #1e293b;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-gradient: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+      --accent: #f59e0b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --code-bg: #070a0f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 2.5rem;
+      background: var(--card-bg);
+      border-radius: 1rem;
+      border: 1px solid var(--card-border);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--primary-gradient);
+    }
+
+    .badge-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .badge-primary { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); }
+    .badge-success { background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .badge-warning { background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); }
+
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 800;
+      background: var(--primary-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--card-border);
+      font-size: 0.875rem;
+    }
+
+    .meta-item strong {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 0.75rem;
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 0.75rem;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin: 1.25rem 0 0.5rem 0;
+    }
+
+    p, ul, ol {
+      color: var(--text);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    ul, ol {
+      padding-left: 1.5rem;
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 0.875rem;
+    }
+
+    th, td {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    th {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--primary);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .highlight-card {
+      background: rgba(56, 189, 248, 0.05);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 0.5rem;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+    }
+
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 0.5rem;
+      padding: 1rem;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: #38bdf8;
+      margin: 1rem 0;
+    }
+
+    .diagram-box {
+      background: var(--code-bg);
+      border: 1px dashed var(--card-border);
+      border-radius: 0.5rem;
+      padding: 1.25rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: #a5b4fc;
+      line-height: 1.4;
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin: 1rem 0;
+    }
+
+    .persona-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--card-border);
+      border-radius: 0.5rem;
+      padding: 1.25rem;
+    }
+
+    .persona-title {
+      font-weight: 700;
+      color: #fff;
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .persona-tag {
+      font-size: 0.75rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge-bar">
+        <span class="badge badge-primary">Product Requirements Document</span>
+        <span class="badge badge-success">Approved for Dev</span>
+        <span class="badge badge-warning">Target Release: 2026</span>
+      </div>
+      <h1>EngRush: Mobile Micro-Learning Platform</h1>
+      <p style="color: var(--text-muted); margin-bottom: 0;">
+        Frictionless, browser-based gamified English practice for Indonesian vocational & high school students.
+      </p>
+
+      <div class="meta-grid">
+        <div class="meta-item">
+          <strong>Author & Role</strong>
+          Reyhan Septianto Ramadhan (Lead Frontend & UX)
+        </div>
+        <div class="meta-item">
+          <strong>Organization</strong>
+          SMKN 1 Ciomas – English Club Initiative
+        </div>
+        <div class="meta-item">
+          <strong>Tech Stack</strong>
+          React 19 • Vite 8 • Tailwind • Web Speech API
+        </div>
+        <div class="meta-item">
+          <strong>Persistence</strong>
+          Browser localStorage (100% Client-Side)
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1 -->
+    <section>
+      <h2>1. Executive Summary & Vision</h2>
+      <p>
+        <strong>EngRush</strong> provides ultra-fast, zero-friction English drills tailored to the lifestyle of Indonesian vocational (SMK) and senior high (SMA) students. By removing mandatory logins, installation downloads, and predatory paywalls, students can immediately jump into 3-to-5 minute interactive drills anytime, anywhere.
+      </p>
+      <div class="highlight-card">
+        <strong>North Star Vision:</strong> Enable any Indonesian student to practice interactive contextual English vocabulary and listening comprehension in under 10 seconds of opening their browser, building consistent daily learning streaks.
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section>
+      <h2>2. Problem Statement & Competitive Edge</h2>
+      <p>
+        Current solutions like <em>Duolingo</em> are weighed down by account walls, slow narrative animations, and restrictive heart timers. In contrast, flashcard platforms like <em>Quizlet</em> lack interactive native speech synthesis and dynamic visual gameplay.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>Duolingo</th>
+            <th>Quizlet</th>
+            <th>EngRush</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Authentication</strong></td>
+            <td>Required (Email / Social)</td>
+            <td>Required for tracking</td>
+            <td><span style="color: var(--success); font-weight: 700;">Zero Auth (Instant Play)</span></td>
+          </tr>
+          <tr>
+            <td><strong>Pacing</strong></td>
+            <td>10-15m rigid sessions</td>
+            <td>Passive card flipping</td>
+            <td><span style="color: var(--primary); font-weight: 700;">3-5m High-Energy Drills</span></td>
+          </tr>
+          <tr>
+            <td><strong>Audio Engine</strong></td>
+            <td>Cloud TTS</td>
+            <td>Pre-recorded / none</td>
+            <td><span style="color: var(--accent); font-weight: 700;">Native Web Speech API</span></td>
+          </tr>
+          <tr>
+            <td><strong>Data Privacy</strong></td>
+            <td>Cloud profile tracked</td>
+            <td>Cloud profile tracked</td>
+            <td><span style="color: var(--success); font-weight: 700;">100% Local (localStorage)</span></td>
+          </tr>
+          <tr>
+            <td><strong>Cost & Access</strong></td>
+            <td>Freemium with paywalls</td>
+            <td>Subscription models</td>
+            <td><span style="color: var(--success); font-weight: 700;">100% Free & Open</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section>
+      <h2>3. Target Personas</h2>
+      <div class="grid-2">
+        <div class="persona-card">
+          <span class="persona-tag">Vocational Student (SMK)</span>
+          <div class="persona-title">Budi (17, Informatics)</div>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">
+            Needs technical and conversational English for certification and internship exams. Has limited mobile storage and zero patience for lengthy signups.
+          </p>
+          <div style="font-size: 0.8rem; color: var(--primary);"><strong>Goal:</strong> Instant 5-minute drills during break time with real-time feedback.</div>
+        </div>
+        <div class="persona-card">
+          <span class="persona-tag">High School ESL Learner (SMA)</span>
+          <div class="persona-title">Siti (15, English Club)</div>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">
+            Lacks confidence in listening to native accents. Textbooks only give text explanations without real-time auditory repetition.
+          </p>
+          <div style="font-size: 0.8rem; color: var(--primary);"><strong>Goal:</strong> Interactive audio listening lab with adjustable playback speed and streak tracking.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4 -->
+    <section>
+      <h2>4. Functional Specifications</h2>
+      <h3>4.1 Zero-Friction Onboarding & Profile</h3>
+      <ul>
+        <li>Direct access without landing gatekeepers or account creation forms.</li>
+        <li>Optional display nickname saved directly in <code>localStorage</code>.</li>
+      </ul>
+
+      <h3>4.2 Game Mode A: Picture Rush</h3>
+      <ul>
+        <li>High-intensity visual drills (5–10 curated questions per round).</li>
+        <li>Contextual imagery coupled with 4 multiple-choice answers.</li>
+        <li>10-second countdown timer per question to build rapid recall instincts.</li>
+        <li>Instant auditory & visual validation (green for correct, red shake for mistake).</li>
+      </ul>
+
+      <h3>4.3 Game Mode B: Listening Lab</h3>
+      <ul>
+        <li>Zero-cost, zero-latency speech synthesis powered by native <code>window.speechSynthesis</code>.</li>
+        <li>Speech speed control ($1.0\times$ normal, $0.75\times$ learning pace).</li>
+        <li>Auditory comprehension: listen to pronunciation and identify correct word or meaning.</li>
+      </ul>
+
+      <h3>4.4 Gamification Engine</h3>
+      <ul>
+        <li><strong>XP Curve:</strong> $+10\text{ XP}$ base per correct item, $+5\text{ XP}$ combo bonus for consecutive answers.</li>
+        <li><strong>Level Hierarchy:</strong> Novice (Lv 1) $\rightarrow$ Explorer (Lv 3) $\rightarrow$ Wordmaster (Lv 5) $\rightarrow$ Fluency Titan (Lv 10).</li>
+        <li><strong>Daily Streak:</strong> Tracks date stamps to increment streaks upon daily practice.</li>
+        <li><strong>Celebration FX:</strong> Dynamic confetti bursts on completion scores $\ge 80\%$.</li>
+      </ul>
+
+      <h3>4.5 Client-Side Storage Schema</h3>
+      <pre>{
+  "profile": { "username": "RushCadet", "joinedAt": "2026-08-27T00:00:00.000Z" },
+  "stats": {
+    "totalXp": 240,
+    "level": 2,
+    "streakDays": 3,
+    "lastPracticeDate": "2026-08-27"
+  },
+  "settings": {
+    "soundEnabled": true,
+    "speechRate": 1.0,
+    "accent": "en-US"
+  }
+}</pre>
+    </section>
+
+    <!-- SECTION 5 -->
+    <section>
+      <h2>5. Architecture & Information Flow</h2>
+      <div class="diagram-box">
+[ Home Dashboard ] ───┬──> [ Picture Rush ] ────> [ 10s Timer + Visual Choice ] ──┐
+                      │                                                           │
+                      └──> [ Listening Lab ] ───> [ Web Speech API Audio Quiz ] ──┼──> [ Session Summary ]
+                                                                                  │      - XP & Streak Recalc
+                                                                                  │      - Confetti FX
+                                                                                  v      - LocalStorage Sync
+                                                                          [ LocalStorage ]</div>
+    </section>
+
+    <!-- SECTION 6 -->
+    <section>
+      <h2>6. Non-Functional Requirements (NFR)</h2>
+      <ul>
+        <li><strong>Mobile-First Optimization:</strong> Flawless rendering on viewports down to 320px width.</li>
+        <li><strong>Lightweight Performance:</strong> Initial load $< 1.2\text{s}$ on standard 4G mobile networks.</li>
+        <li><strong>Accessibility:</strong> High-contrast color scales ($\ge 4.5:1$), aria-labels on audio triggers.</li>
+        <li><strong>Resilience:</strong> Full offline capabilities for bundled vocab sets without internet dropouts.</li>
+      </ul>
+    </section>
+
+    <footer>
+      EngRush PRD &bull; Confirmed for Prototype Sprint &bull; SMKN 1 Ciomas English Club
+    </footer>
+  </div>
+</body>
+</html>
